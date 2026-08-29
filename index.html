@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SECURITY — Discord Bot</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #08090d;
+  color: #fff;
+}
+
+/* NAVBAR */
+
+.navbar {
+  height: 72px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #20232c;
+  background: #08090dcc;
+  backdrop-filter: blur(15px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,#5865f2,#8b5cf6);
+  box-shadow: 0 0 25px #5865f255;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #a8adbb;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.login {
+  padding: 11px 18px;
+  border: 1px solid #343844;
+  border-radius: 9px;
+  color: white !important;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 20px;
+
+  background:
+    radial-gradient(circle at 50% 15%, #303b86 0%, transparent 35%),
+    radial-gradient(circle at 20% 60%, #171b3a 0%, transparent 30%),
+    #08090d;
+}
+
+.hero-content {
+  max-width: 900px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 14px;
+  border: 1px solid #2b3040;
+  background: #10121a;
+  border-radius: 30px;
+  color: #b9becb;
+  font-size: 13px;
+  margin-bottom: 27px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #23d366;
+  box-shadow: 0 0 10px #23d366;
+}
+
+.hero h1 {
+  font-size: clamp(50px, 9vw, 92px);
+  line-height: .95;
+  letter-spacing: -4px;
+  margin-bottom: 25px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#fff,#8f9aff,#c7caff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 680px;
+  margin: auto;
+  color: #9298a7;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.buttons {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 23px;
+  border-radius: 9px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.primary {
+  background: #5865f2;
+  color: white;
+  box-shadow: 0 8px 30px #5865f233;
+}
+
+.primary:hover {
+  background: #4752c4;
+  transform: translateY(-2px);
+}
+
+.secondary {
+  background: #11141b;
+  border: 1px solid #303541;
+  color: white;
+}
+
+.secondary:hover {
+  background: #191d27;
+}
+
+/* STATS */
+
+.stats {
+  max-width: 1000px;
+  margin: -35px auto 0;
+  padding: 0 20px;
+  position: relative;
+}
+
+.stats-box {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  background: #101219;
+  border: 1px solid #252936;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.stat {
+  padding: 25px;
+  text-align: center;
+  border-right: 1px solid #252936;
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.stat h2 {
+  font-size: 27px;
+}
+
+.stat p {
+  color: #777f90;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* GENERAL */
+
+.section {
+  max-width: 1200px;
+  margin: auto;
+  padding: 110px 7%;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title h2 {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.section-title p {
+  color: #818898;
+}
+
+/* FEATURES */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.card {
+  padding: 28px;
+  background: #101219;
+  border: 1px solid #252936;
+  border-radius: 14px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #5865f255;
+}
+
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  background: #191d2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  margin-bottom: 9px;
+}
+
+.card p {
+  color: #7f8797;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* DASHBOARD */
+
+.dashboard-preview {
+  border: 1px solid #272b37;
+  background: #101219;
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 210px 1fr;
+}
+
+.sidebar {
+  padding: 22px 14px;
+  background: #0c0e13;
+  border-right: 1px solid #252936;
+}
+
+.server {
+  font-weight: 800;
+  padding: 10px 12px 20px;
+}
+
+.menu {
+  padding: 11px 12px;
+  margin: 4px 0;
+  color: #7f8797;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.menu.active {
+  color: white;
+  background: #5865f2;
+}
+
+.panel {
+  padding: 32px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.panel-header p {
+  color: #777f90;
+  font-size: 13px;
+}
+
+.enabled {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #163321;
+  color: #55db7a;
+  font-size: 11px;
+}
+
+.setting {
+  background: #171a22;
+  border: 1px solid #282c38;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.setting strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.setting span {
+  color: #7f8797;
+  font-size: 13px;
+}
+
+/* CTA */
+
+.cta {
+  text-align: center;
+  padding: 110px 20px;
+  border-top: 1px solid #20232c;
+  background:
+    radial-gradient(circle at 50% 50%,#202750,transparent 45%),
+    #08090d;
+}
+
+.cta h2 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.cta p {
+  color: #818898;
+  margin-bottom: 30px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #646b7a;
+  font-size: 12px;
+  border-top: 1px solid #20232c;
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+
+  .navbar {
+    padding: 0 18px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero h1 {
+    font-size: 54px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .stats-box {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    border-right: none;
+    border-bottom: 1px solid #252936;
+  }
+
+  .stat:last-child {
+    border-bottom: none;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 75px 20px;
+  }
+
+  .dashboard-preview {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid #252936;
+  }
+
+  .menu {
+    display: inline-block;
+    margin-right: 3px;
+  }
+
+  .panel {
+    padding: 22px;
+  }
+
+  .cta h2 {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+  <div class="logo-area">
+    <div class="logo">S</div>
+    SECURITY
+  </div>
+
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#support">Support</a>
+
+    <a class="login" href="#login">
+      Login with Discord
+    </a>
+  </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <div class="status">
+      <span class="status-dot"></span>
+      SECURITY is online
+    </div>
+
+    <h1>
+      <span class="gradient">Protect.</span>
+      <br>
+      Manage. Grow.
+    </h1>
+
+    <p>
+      SECURITY is an all-in-one Discord bot designed
+      to keep your community safe, organized and easy
+      to manage.
+    </p>
+
+    <div class="buttons">
+
+      <!-- YOUR BOT CLIENT ID -->
+      <a
+        class="btn primary"
+        href="https://discord.com/oauth2/authorize?client_id=1535810857257410594&permissions=8&scope=bot%20applications.commands"
+        target="_blank">
+        Add SECURITY to Discord
+      </a>
+
+      <a class="btn secondary" href="#dashboard">
+        Explore Dashboard
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- STATS -->
+
+<div class="stats">
+
+  <div class="stats-box">
+
+    <div class="stat">
+      <h2>24/7</h2>
+      <p>BOT UPTIME</p>
+    </div>
+
+    <div class="stat">
+      <h2>∞</h2>
+      <p>COMMANDS</p>
+    </div>
+
+    <div class="stat">
+      <h2>100%</h2>
+      <p>SERVER CONTROL</p>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<section class="section" id="features">
+
+  <div class="section-title">
+    <h2>Powerful features.</h2>
+    <p>Everything your Discord community needs.</p>
+  </div>
+
+  <div class="features">
+
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3>Moderation</h3>
+      <p>
+        Ban, kick, timeout, warn and manage members
+        with powerful moderation commands.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">👋</div>
+      <h3>Welcome</h3>
+      <p>
+        Automatically welcome new members with
+        completely customizable messages.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎫</div>
+      <h3>Tickets</h3>
+      <p>
+        Give your members an easy way to contact
+        your staff through private support tickets.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>AutoMod</h3>
+      <p>
+        Automatically detect spam, bad words and
+        unwanted behavior.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📜</div>
+      <h3>Logging</h3>
+      <p>
+        Track important server events with detailed
+        customizable logs.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">⚙️</div>
+      <h3>Customization</h3>
+      <p>
+        Configure SECURITY to work exactly the way
+        your community needs.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section class="section" id="dashboard">
+
+  <div class="section-title">
+    <h2>Simple dashboard.</h2>
+    <p>Control your entire server from one place.</p>
+  </div>
+
+  <div class="dashboard-preview">
+
+    <aside class="sidebar">
+
+      <div class="server">
+        🛡️ SECURITY
+      </div>
+
+      <div class="menu active">Overview</div>
+      <div class="menu">Welcome</div>
+      <div class="menu">Moderation</div>
+      <div class="menu">Tickets</div>
+      <div class="menu">AutoMod</div>
+      <div class="menu">Logging</div>
+      <div class="menu">Settings</div>
+
+    </aside>
+
+
+    <main class="panel">
+
+      <div class="panel-header">
+
+        <div>
+          <h2>Welcome</h2>
+          <p>Configure your server welcome system.</p>
+        </div>
+
+        <div class="enabled">
+          ● ENABLED
+        </div>
+
+      </div>
+
+
+      <div class="setting">
+        <strong>Welcome Channel</strong>
+        <span>#welcome</span>
+      </div>
+
+      <div class="setting">
+        <strong>Welcome Message</strong>
+        <span>
+          Welcome {user} to the server! 👋
+        </span>
+      </div>
+
+      <div class="setting">
+        <strong>Auto Role</strong>
+        <span>
+          Member
+        </span>
+      </div>
+
+      <div class="setting">
+        <strong>DM Welcome</strong>
+        <span>
+          Disabled
+        </span>
+      </div>
+
+    </main>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta" id="support">
+
+  <h2>Ready to protect your server?</h2>
+
+  <p>
+    Add SECURITY to your Discord server and get started.
+  </p>
+
+  <a
+    class="btn primary"
+    href="https://discord.com/oauth2/authorize?client_id=1535810857257410594&permissions=8&scope=bot%20applications.commands"
+    target="_blank">
+    Add SECURITY to Discord
+  </a>
+
+</section>
+
+
+<footer>
+  © 2026 SECURITY • Discord Bot
+</footer>
+
+
+</body>
+  </html>
