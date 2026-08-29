@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bot Dashboard</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#0b0d12;
+color:#fff;
+display:flex;
+min-height:100vh
+}
+.sidebar{
+width:240px;
+background:#11141b;
+border-right:1px solid #252936;
+padding:20px 12px;
+position:fixed;
+height:100vh
+}
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:20px;
+font-weight:bold;
+margin-bottom:30px
+}
+.logoBox{
+width:42px;height:42px;
+background:#5865f2;
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center
+}
+.nav{
+width:100%;
+border:0;
+background:none;
+color:#aeb4c0;
+padding:13px;
+border-radius:8px;
+text-align:left;
+font-size:15px;
+margin-bottom:5px;
+cursor:pointer
+}
+.nav:hover,.nav.active{
+background:#202532;
+color:#fff
+}
+main{
+margin-left:240px;
+width:calc(100% - 240px);
+padding:30px
+}
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px
+}
+header p{color:#8d94a3;margin-top:5px}
+.login,.primary{
+background:#5865f2;
+color:#fff;
+border:0;
+border-radius:8px;
+padding:12px 18px;
+font-weight:bold;
+cursor:pointer
+}
+.login:hover,.primary:hover{opacity:.85}
+.hero{
+background:linear-gradient(135deg,#191d29,#12151c);
+border:1px solid #292e3b;
+border-radius:16px;
+padding:32px;
+display:flex;
+justify-content:space-between;
+align-items:center
+}
+.hero h2{font-size:27px;margin-bottom:10px}
+.hero p{color:#999fac;line-height:1.6}
+.heroLogo{
+width:90px;height:90px;
+border-radius:22px;
+background:#5865f2;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:45px;
+font-weight:bold
+}
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+margin-top:18px
+}
+.card,.panel{
+background:#151820;
+border:1px solid #272c37;
+border-radius:14px;
+padding:22px
+}
+.card p,.panel>p{
+color:#9097a5;
+margin-top:8px
+}
+.status{color:#55d98c;font-size:13px;margin-top:15px;display:block}
+.page{display:none}
+.page.active{display:block}
+label{display:block;margin:20px 0 8px;font-weight:bold}
+textarea{
+width:100%;
+height:130px;
+background:#0c0f14;
+border:1px solid #2b303c;
+border-radius:8px;
+padding:14px;
+color:#fff;
+font-size:15px
+}
+.example{
+background:#10131a;
+padding:15px;
+border-radius:8px;
+margin-top:15px;
+color:#9da4b1
+}
+.setting{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 0;
+border-bottom:1px solid #292e38
+}
+.setting p{color:#858d9b;margin-top:5px}
+.switch input{display:none}
+.switch span{
+display:block;
+width:45px;height:24px;
+background:#343a47;
+border-radius:20px;
+position:relative
+}
+.switch span:after{
+content:"";
+position:absolute;
+width:18px;height:18px;
+background:#fff;
+border-radius:50%;
+left:3px;top:3px
+}
+.switch input:checked+span{background:#5865f2}
+.switch input:checked+span:after{left:24px}
+.log{
+background:#10131a;
+padding:15px;
+border-radius:8px;
+margin-top:10px
+}
+small{float:right;color:#727987}
+
+@media(max-width:700px){
+.sidebar{width:65px;padding:15px 7px}
+.logo span,.nav span{display:none}
+.nav{text-align:center;font-size:20px}
+main{
+margin-left:65px;
+width:calc(100% - 65px);
+padding:18px
+}
+header h1{font-size:22px}
+header p{display:none}
+.login{padding:9px;font-size:11px}
+.heroLogo{display:none}
+.hero h2{font-size:21px}
+.cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+<div class="logo">
+<div class="logoBox">D</div>
+<span>MY BOT</span>
+</div>
+
+<button class="nav active" onclick="page('home')">🏠 <span>Overview</span></button>
+<button class="nav" onclick="page('welcome')">👋 <span>Welcome</span></button>
+<button class="nav" onclick="page('moderation')">🛡️ <span>Moderation</span></button>
+<button class="nav" onclick="page('tickets')">🎫 <span>Tickets</span></button>
+<button class="nav" onclick="page('logs')">📋 <span>Logs</span></button>
+
+</aside>
+
+<main>
+
+<header>
+<div>
+<h1 id="title">Dashboard</h1>
+<p>Manage your Discord server</p>
+</div>
+
+<button class="login" onclick="discordLogin()">
+Login with Discord
+</button>
+</header>
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+
+<div>
+<h2>Welcome to your dashboard 👋</h2>
+<p>
+Manage your server, welcome messages,
+moderation and tickets from one place.
+</p>
+
+<button class="primary" onclick="page('welcome')">
+Configure Bot
+</button>
+</div>
+
+<div class="heroLogo">D</div>
+
+</div>
+
+
+<div class="cards">
+
+<div class="card">
+<h2>🛡️</h2>
+<h3>Moderation</h3>
+<p>Protect your Discord server.</p>
+<span class="status">● Enabled</span>
+</div>
+
+<div class="card">
+<h2>👋</h2>
+<h3>Welcome</h3>
+<p>Customize your welcome messages.</p>
+<span class="status">● Enabled</span>
+</div>
+
+<div class="card">
+<h2>🎫</h2>
+<h3>Tickets</h3>
+<p>Give members a support system.</p>
+<span class="status">● Disabled</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- WELCOME -->
+
+<section id="welcome" class="page">
+
+<div class="panel">
+
+<h2>👋 Welcome Messages</h2>
+<p>Customize your server's welcome message.</p>
+
+<label>Message</label>
+
+<textarea id="message">Welcome {user} to {server}! 🎉</textarea>
+
+<div class="example">
+<b>Placeholders</b><br><br>
+{user} → Member username<br>
+{server} → Server name<br>
+{membercount} → Member count
+</div>
+
+<button class="primary" onclick="save()">
+Save Changes
+</button>
+
+<p id="saved"></p>
+
+</div>
+
+</section>
+
+
+<!-- MODERATION -->
+
+<section id="moderation" class="page">
+
+<div class="panel">
+
+<h2>🛡️ Moderation</h2>
+<p>Configure your moderation system.</p>
+
+<div class="setting">
+<div>
+<b>Auto Moderation</b>
+<p>Automatically detect bad messages.</p>
+</div>
+
+<label class="switch">
+<input type="checkbox" checked>
+<span></span>
+</label>
+</div>
+
+<div class="setting">
+<div>
+<b>Anti Spam</b>
+<p>Protect your server from spam.</p>
+</div>
+
+<label class="switch">
+<input type="checkbox">
+<span></span>
+</label>
+</div>
+
+<div class="setting">
+<div>
+<b>Anti Links</b>
+<p>Block unwanted links.</p>
+</div>
+
+<label class="switch">
+<input type="checkbox">
+<span></span>
+</label>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TICKETS -->
+
+<section id="tickets" class="page">
+
+<div class="panel">
+
+<h2>🎫 Ticket System</h2>
+<p>Create a support ticket system.</p>
+
+<button class="primary">
+Enable Tickets
+</button>
+
+</div>
+
+</section>
+
+
+<!-- LOGS -->
+
+<section id="logs" class="page">
+
+<div class="panel">
+
+<h2>📋 Server Logs</h2>
+
+<div class="log">
+🟢 Member joined
+<small>Just now</small>
+</div>
+
+<div class="log">
+🛡️ Moderation enabled
+<small>5 min ago</small>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+<script>
+
+const CLIENT_ID="1535810857257410594";
+
+function page(name){
+
+document.querySelectorAll(".page")
+.forEach(x=>x.classList.remove("active"));
+
+document.getElementById(name)
+.classList.add("active");
+
+const titles={
+home:"Dashboard",
+welcome:"Welcome",
+moderation:"Moderation",
+tickets:"Tickets",
+logs:"Logs"
+};
+
+document.getElementById("title")
+.innerText=titles[name];
+
+}
+
+function save(){
+
+localStorage.setItem(
+"welcome",
+document.getElementById("message").value
+);
+
+document.getElementById("saved")
+.innerText="✅ Changes saved!";
+
+}
+
+function discordLogin(){
+
+alert(
+"Discord login will use Client ID: "+CLIENT_ID+
+" — OAuth2 backend needs to be connected next."
+);
+
+}
+
+const saved=localStorage.getItem("welcome");
+
+if(saved){
+document.getElementById("message").value=saved;
+}
+
+</script>
+
+</body>
+</html>
